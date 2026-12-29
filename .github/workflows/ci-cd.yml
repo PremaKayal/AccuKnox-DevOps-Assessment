@@ -38,7 +38,7 @@ jobs:
           push: true
           tags: ${{ steps.image.outputs.name }}
 
-    deploy:
+  deploy:
     needs: build
     runs-on: [self-hosted, Windows, X64]
 
