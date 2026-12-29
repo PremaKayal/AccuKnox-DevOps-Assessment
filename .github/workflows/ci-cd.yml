@@ -1,4 +1,4 @@
-name: Wisecow CI Pipeline
+name: Wisecow CI/CD Pipeline
 
 on:
   push:
@@ -33,7 +33,12 @@ jobs:
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
-          deploy:
+        with:
+          context: ./wisecow
+          push: true
+          tags: ${{ steps.image.outputs.name }}
+
+  deploy:
     needs: build
     runs-on: [self-hosted, Windows, X64]
 
@@ -57,7 +62,3 @@ jobs:
           kubectl get deployments
           kubectl get pods
           kubectl get services
-        with:
-          context: ./wisecow
-          push: true
-          tags: ${{ steps.image.outputs.name }}
