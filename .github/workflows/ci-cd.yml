@@ -33,6 +33,30 @@ jobs:
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
+          deploy:
+    needs: build
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - name: Check Kubernetes connection
+        shell: powershell
+        run: |
+          kubectl config current-context
+          kubectl get pods
+
+      - name: Deploy Wisecow
+        shell: powershell
+        run: |
+          kubectl set image deployment/wisecow-deployment wisecow=ghcr.io/premakayal/accuknox-devops-assessment:latest
+          kubectl rollout restart deployment/wisecow-deployment
+          kubectl rollout status deployment/wisecow-deployment --timeout=180s
+
+      - name: Verify deployment
+        shell: powershell
+        run: |
+          kubectl get deployments
+          kubectl get pods
+          kubectl get services
         with:
           context: ./wisecow
           push: true
