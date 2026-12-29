@@ -44,20 +44,20 @@ jobs:
 
     steps:
       - name: Check Kubernetes connection
-        shell: powershell
+        shell: pwsh
         run: |
           kubectl config current-context
           kubectl get pods
 
       - name: Deploy Wisecow
-        shell: powershell
+        shell: pwsh
         run: |
           kubectl set image deployment/wisecow-deployment wisecow=ghcr.io/premakayal/accuknox-devops-assessment:latest
           kubectl rollout restart deployment/wisecow-deployment
           kubectl rollout status deployment/wisecow-deployment --timeout=180s
 
       - name: Verify deployment
-        shell: powershell
+        shell: pwsh
         run: |
           kubectl get deployments
           kubectl get pods
