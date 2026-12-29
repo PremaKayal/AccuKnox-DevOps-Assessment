@@ -37,7 +37,3 @@ jobs:
           context: ./wisecow
           push: true
           tags: ${{ steps.image.outputs.name }}
-        with:
-          context: ./wisecow
-          push: true
-          tags: ${{ steps.image.outputs.name }}
