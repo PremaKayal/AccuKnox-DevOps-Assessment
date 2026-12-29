@@ -38,26 +38,26 @@ jobs:
           push: true
           tags: ${{ steps.image.outputs.name }}
 
-  deploy:
+    deploy:
     needs: build
     runs-on: [self-hosted, Windows, X64]
 
     steps:
       - name: Check Kubernetes connection
-        shell: pwsh
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
         run: |
           kubectl config current-context
           kubectl get pods
 
       - name: Deploy Wisecow
-        shell: pwsh
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
         run: |
           kubectl set image deployment/wisecow-deployment wisecow=ghcr.io/premakayal/accuknox-devops-assessment:latest
           kubectl rollout restart deployment/wisecow-deployment
           kubectl rollout status deployment/wisecow-deployment --timeout=180s
 
       - name: Verify deployment
-        shell: pwsh
+        shell: powershell -NoProfile -ExecutionPolicy Bypass -Command ". '{0}'"
         run: |
           kubectl get deployments
           kubectl get pods
